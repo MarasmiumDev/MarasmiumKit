@@ -46,7 +46,6 @@ public class AppTest {
     static void main() {
         if (App.Initialize(Configuration_File_Path, Title_Scene)) {
             System.out.println("Initialized application");
-            App.Graphics.setClearColour(Colour.Red());
             App.Run();
         } else {
             System.out.println("Failed to initialize application");
