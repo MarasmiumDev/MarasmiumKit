@@ -192,9 +192,6 @@ public class GraphicsManager implements GLEventListener {
                     out vec4 outColour;
                     void main() {
                         vec4 textureColour = texture(textureSampler, texturePosition);
-                        if (textureColour.a < 0.0001) {
-                            discard;
-                        }
                         outColour = textureColour;
                     }
                 """,
