@@ -149,6 +149,7 @@ public class GraphicsManager implements GLEventListener {
         gl3.glBlendFunc(GL3.GL_SRC_ALPHA, GL3.GL_ONE_MINUS_SRC_ALPHA);
         gl3.glEnable(GL3.GL_DEPTH_TEST);
         gl3.glDepthFunc(GL3.GL_LEQUAL);
+        gl3.glDepthMask(false);
         gl3.glEnable(GL3.GL_CULL_FACE);
         gl3.glCullFace(GL3.GL_BACK);
         gl3.glFrontFace(GL3.GL_CCW);
