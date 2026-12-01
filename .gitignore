@@ -4,3 +4,6 @@
 
 # Java build files
 out/*
+
+# Extra test module files
+Extra_Tests/
