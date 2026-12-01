@@ -83,11 +83,11 @@ public class GameScene extends Scene implements UIListener {
         player.initialize();
         player.playAnimation();
         final String[] buttonAnimationFilePaths = new String[] {
-                "Assets/Animations/UI/Button/Button_Unselected.animation",
-                "Assets/Animations/UI/Button/Button_Selected.animation",
-                "Assets/Animations/UI/Button/Button_Pressed.animation",
+                "assets/animations/ui/button/button_unselected.animation",
+                "assets/animations/ui/button/button_selected.animation",
+                "assets/animations/ui/button/button_pressed.animation",
         };
-        pauseUI.initialize(this, 0, 2.0f, "Assets/Typefaces/Silkscreen.typeface", 4.0f, 0.20f);
+        pauseUI.initialize(this, 0, "assets/typefaces/silkscreen.typeface", 4.0f, 0.20f);
         pauseUI.addComponent(resumeButton);
         pauseUI.addComponent(quitButton);
         resumeButton.initialize(Vector.Cartesian(0.33f, 0.50f), Vector.Cartesian(0.33f, 0.1f), buttonAnimationFilePaths,
@@ -268,7 +268,7 @@ public class GameScene extends Scene implements UIListener {
         }
         if (groupID == pauseUI.getGroupID()) {
             if (event == UIEvent.Button_Released) {
-                App.Audio.soundEffects.play("Assets/Audio/Click.audio");
+                App.Audio.soundEffects.play("assets/audio/click.audio");
                 if (componentID == resumeButton.getComponentID()) {
                     pauseUI.setEnabled(false);
                     pauseUI.setVisible(false);
@@ -291,7 +291,7 @@ public class GameScene extends Scene implements UIListener {
             return;
         }
         partners.put(partnerID, new Sprite());
-        partners.get(partnerID).initialize(position.clone(), 0.5f, Vector.Cartesian(50.0f, 50.0f),
+        partners.get(partnerID).initialize(position.clone(), Vector.Cartesian(50.0f, 50.0f),
                 Angle.Zero(), "Assets/Animations/Partner.animation");
         partners.get(partnerID).setVelocity(velocity.clone());
         partners.get(partnerID).playAnimation();

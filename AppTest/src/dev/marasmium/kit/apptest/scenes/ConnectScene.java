@@ -90,16 +90,16 @@ public class ConnectScene extends Scene implements UIListener, NetListener {
     @Override
     protected boolean initialize() {
         final String[] textBoxAnimationFilePaths = new String[] {
-                "Assets/Animations/UI/Text_Box/Text_Box_Unselected.animation",
-                "Assets/Animations/UI/Text_Box/Text_Box_Selected.animation",
+                "assets/animations/ui/text_box/text_box_unselected.animation",
+                "assets/animations/ui/text_box/text_box_selected.animation",
         };
-        final String textBoxCursorAnimationFilePath = "Assets/Animations/UI/Text_Box/Text_Box_Cursor.animation";
+        final String textBoxCursorAnimationFilePath = "assets/animations/ui/text_box/text_box_cursor.animation";
         final String[] buttonAnimationFilePaths = new String[] {
-                "Assets/Animations/UI/Button/Button_Unselected.animation",
-                "Assets/Animations/UI/Button/Button_Selected.animation",
-                "Assets/Animations/UI/Button/Button_Pressed.animation",
+                "assets/animations/ui/button/button_unselected.animation",
+                "assets/animations/ui/button/button_selected.animation",
+                "assets/animations/ui/button/button_pressed.animation",
         };
-        connectUI.initialize(this, 0, 1.0f, "Assets/Typefaces/Silkscreen.typeface", 4.0f, 0.20f);
+        connectUI.initialize(this, 0, "assets/typefaces/silkscreen.typeface", 4.0f, 0.20f);
         connectUI.addComponent(connectLabel);
         connectUI.addComponent(addressTextBox);
         connectUI.addComponent(portTextBox);
@@ -111,14 +111,14 @@ public class ConnectScene extends Scene implements UIListener, NetListener {
         portTextBox.initialize(Vector.Cartesian(0.25f, 0.35f), Vector.Cartesian(0.50f, 0.10f),
                 textBoxAnimationFilePaths, "PORT", Alignment.Top, Vector.Cartesian(0.01f, 0.9f),
                 textBoxCursorAnimationFilePath, Alignment.Center, "0123456789", 5, 8, 1.5f);
-        controlsUI.initialize(this, 1, 1.0f, "Assets/Typefaces/Silkscreen.typeface", 4.0f, 0.35f);
+        controlsUI.initialize(this, 1, "Assets/Typefaces/Silkscreen.typeface", 4.0f, 0.35f);
         controlsUI.addComponent(backButton);
         controlsUI.addComponent(connectButton);
         backButton.initialize(Vector.Cartesian(0.05f, 0.05f), Vector.Cartesian(0.25f, 0.10f), buttonAnimationFilePaths,
                 "BACK", Alignment.Center);
         connectButton.initialize(Vector.Cartesian(0.70f, 0.05f), Vector.Cartesian(0.25f, 0.10f),
                 buttonAnimationFilePaths, "CONNECT", Alignment.Center);
-        connectingUI.initialize(this, 2, 1.0f, "Assets/Typefaces/Silkscreen.typeface", 4.0f, 0.35f);
+        connectingUI.initialize(this, 2, "assets/typefaces/silkscreen.typeface", 4.0f, 0.35f);
         connectingUI.addComponent(connectingLabel);
         connectingLabel.initialize(Vector.Cartesian(0.25f, 0.5f), Vector.Cartesian(0.5f, 0.1f), "", "CONNECTING...",
                 Vector.Zero(), Alignment.Center, Alignment.Center);
@@ -232,7 +232,7 @@ public class ConnectScene extends Scene implements UIListener, NetListener {
         }
         if (groupID == controlsUI.getGroupID()) {
             if (event == UIEvent.Button_Released) {
-                App.Audio.soundEffects.play("Assets/Audio/Click.audio");
+                App.Audio.soundEffects.play("assets/audio/click.audio");
                 if (componentID == backButton.getComponentID()) {
                     if (!connecting) {
                         App.SetCurrentScene(AppTest.Title_Scene);

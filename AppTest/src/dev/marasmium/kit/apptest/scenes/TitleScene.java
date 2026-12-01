@@ -72,11 +72,11 @@ public class TitleScene extends Scene implements UIListener {
     @Override
     public boolean initialize() {
         final String[] buttonAnimations = {
-                "Assets/Animations/UI/Button/Button_Unselected.animation",
-                "Assets/Animations/UI/Button/Button_Selected.animation",
-                "Assets/Animations/UI/Button/Button_Pressed.animation"
+                "assets/animations/ui/button/button_unselected.animation",
+                "assets/animations/ui/button/button_selected.animation",
+                "assets/animations/ui/button/button_pressed.animation"
         };
-        startUI.initialize(this, 0, 1.0f, "Assets/Typefaces/Silkscreen.typeface", 4.0f, 0.35f);
+        startUI.initialize(this, 0, "assets/typefaces/silkscreen.typeface", 4.0f, 0.35f);
         startUI.addComponent(label);
         startUI.addComponent(startButton);
         startUI.addComponent(optionsButton);
@@ -187,7 +187,7 @@ public class TitleScene extends Scene implements UIListener {
         }
         if (groupID == startUI.getGroupID()) {
             if (event == UIEvent.Button_Released) {
-                App.Audio.soundEffects.play("Assets/Audio/Click.audio");
+                App.Audio.soundEffects.play("assets/audio/click.audio");
                 if (componentID == startButton.getComponentID()) {
                     App.SetCurrentScene(AppTest.Connect_Scene);
                 } else if (componentID == optionsButton.getComponentID()) {

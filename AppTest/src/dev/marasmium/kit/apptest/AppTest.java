@@ -22,7 +22,7 @@ public class AppTest {
     /**
      * The file path of the application framework's configuration file
      */
-    public static final String Configuration_File_Path = "MarasmiumKit-App.configuration";
+    public static final String Configuration_File_Path = "MarasmiumKit-AppTest.configuration";
     /**
      * The app test's title scene
      */

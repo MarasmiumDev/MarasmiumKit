@@ -98,31 +98,31 @@ public class OptionsScene extends Scene implements UIListener {
      */
     @Override
     protected boolean initialize() {
-        final String carouselAnimationFilePath = "Assets/Animations/UI/Carousel/Carousel.animation";
+        final String carouselAnimationFilePath = "assets/animations/ui/carousel/carousel.animation";
         final String[] carouselButtonAnimationFilePaths = new String[] {
-                "Assets/Animations/UI/Carousel/Carousel_Button_Unselected.animation",
-                "Assets/Animations/UI/Carousel/Carousel_Button_Selected.animation",
-                "Assets/Animations/UI/Carousel/Carousel_Button_Pressed.animation",
+                "assets/animations/ui/carousel/carousel_button_unselected.animation",
+                "assets/animations/ui/carousel/carousel_button_selected.animation",
+                "assets/animations/ui/carousel/carousel_button_pressed.animation",
         };
         final String[] switchAnimationFilePaths = new String[] {
-                "Assets/Animations/UI/Switch/Switch_Off.animation",
-                "Assets/Animations/UI/Switch/Switch_On.animation",
+                "assets/animations/ui/switch/switch_off.animation",
+                "assets/animations/ui/switch/switch_on.animation",
         };
         final String[] sliderAnimationFilePaths = new String[] {
-                "Assets/Animations/UI/Slider/Slider_Unselected.animation",
-                "Assets/Animations/UI/Slider/Slider_Selected.animation",
+                "assets/animations/ui/slider/slider_unselected.animation",
+                "assets/animations/ui/slider/slider_selected.animation",
         };
         final String[] sliderCursorAnimationFilePaths = new String[] {
-                "Assets/Animations/UI/Slider/Slider_Cursor_Unselected.animation",
-                "Assets/Animations/UI/Slider/Slider_Cursor_Selected.animation",
-                "Assets/Animations/UI/Slider/Slider_Cursor_Pressed.animation",
+                "assets/animations/ui/slider/slider_cursor_unselected.animation",
+                "assets/animations/ui/slider/slider_cursor_selected.animation",
+                "assets/animations/ui/slider/slider_cursor_pressed.animation",
         };
         final String[] buttonAnimationFilePaths = {
-                "Assets/Animations/UI/Button/Button_Unselected.animation",
-                "Assets/Animations/UI/Button/Button_Selected.animation",
-                "Assets/Animations/UI/Button/Button_Pressed.animation"
+                "assets/animations/ui/button/button_unselected.animation",
+                "assets/animations/ui/button/button_selected.animation",
+                "assets/animations/ui/button/button_pressed.animation"
         };
-        optionsUI.initialize(this, 0, 1.0f, "Assets/Typefaces/Silkscreen.typeface", 4.0f, 0.20f);
+        optionsUI.initialize(this, 0, "assets/typefaces/silkscreen.typeface", 4.0f, 0.20f);
         optionsUI.addComponent(resolutionCarousel);
         optionsUI.addComponent(fullscreenSwitch);
         optionsUI.addComponent(monitorCarousel);
@@ -147,7 +147,7 @@ public class OptionsScene extends Scene implements UIListener {
         speakerCarousel.initialize(Vector.Cartesian(0.525f, 0.40f), Vector.Cartesian(0.425f, 0.10f),
                 carouselAnimationFilePath, Alignment.Center, Alignment.Center, "SPEAKER", Alignment.Top,
                 carouselButtonAnimationFilePaths, 0.1f, Alignment.Center, new String[] {}, 0);
-        controlsUI.initialize(this, 1, 1.0f, "Assets/Typefaces/Silkscreen.typeface", 4.0f, 0.35f);
+        controlsUI.initialize(this, 1, "assets/typefaces/silkscreen.typeface", 4.0f, 0.35f);
         controlsUI.addComponent(backButton);
         controlsUI.addComponent(defaultsButton);
         controlsUI.addComponent(saveButton);
@@ -207,11 +207,11 @@ public class OptionsScene extends Scene implements UIListener {
      */
     @Override
     public void draw() {
-        optionsUI.draw();
-        controlsUI.draw();
         for (Spark spark : sparks) {
             App.Graphics.submit(sparkCamera, spark);
         }
+        optionsUI.draw();
+        controlsUI.draw();
     }
 
     /**
@@ -278,7 +278,7 @@ public class OptionsScene extends Scene implements UIListener {
         }
         if (groupID == controlsUI.getGroupID()) {
             if (event == UIEvent.Button_Released) {
-                App.Audio.soundEffects.play("Assets/Audio/Click.audio");
+                App.Audio.soundEffects.play("assets/audio/click.audio");
                 if (componentID == backButton.getComponentID()) {
                     App.SetCurrentScene(AppTest.Title_Scene);
                 } else if (componentID == defaultsButton.getComponentID()) {

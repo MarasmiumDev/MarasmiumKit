@@ -28,8 +28,8 @@ public class Player extends Sprite {
      * @return Whether this player was initialized successfully
      */
     public boolean initialize() {
-        return super.initialize(Vector.Zero(), 0.0f, Vector.Cartesian(50.0f, 50.0f), Angle.Zero(),
-                "Assets/Animations/Player.animation");
+        return super.initialize(Vector.Zero(), Vector.Cartesian(50.0f, 50.0f), Angle.Zero(),
+                "assets/animations/player.animation");
     }
 
     /**

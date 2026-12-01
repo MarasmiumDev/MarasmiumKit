@@ -17,10 +17,6 @@ import dev.marasmium.kit.applib.data.Vector;
 public class Box extends Body {
 
     /**
-     * The depth of this box
-     */
-    protected float depth = 0.0f;
-    /**
      * The dimensions of this box in world coordinates
      */
     protected Vector dimensions = null;
@@ -53,7 +49,6 @@ public class Box extends Body {
     @Override
     public void destroy() {
         super.destroy();
-        depth = 0.0f;
         dimensions = null;
         growth = null;
     }
@@ -61,16 +56,14 @@ public class Box extends Body {
     /**
      * Initialize this box with a position, angle, dimensions, and depth
      * @param position The initial position of this box in world coordinates
-     * @param depth The initial depth of this box
      * @param dimensions The initial dimensions of this box in world coordinates
      * @param angle The initial angle of this box
      * @return Whether the given parameters were valid
      */
-    public boolean initialize(Vector position, float depth, Vector dimensions, Angle angle) {
+    public boolean initialize(Vector position, Vector dimensions, Angle angle) {
         if (!super.initialize(position, angle)) {
             return false;
         }
-        setDepth(depth);
         if (!setDimensions(dimensions)) {
             return false;
         }
@@ -163,22 +156,6 @@ public class Box extends Body {
             }
         }
         return contains(box) || box.contains(this);
-    }
-
-    /**
-     * Get the depth of this box
-     * @return The current depth of this box
-     */
-    public float getDepth() {
-        return depth;
-    }
-
-    /**
-     * Set the depth of this box
-     * @param depth The new depth for this box
-     */
-    public void setDepth(float depth) {
-        this.depth = depth;
     }
 
     /**

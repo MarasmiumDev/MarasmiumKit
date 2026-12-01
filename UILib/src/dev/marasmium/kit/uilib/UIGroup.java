@@ -30,10 +30,6 @@ public class UIGroup implements UIListener {
      */
     protected final ArrayList<UIComponent> components = new ArrayList<>();
     /**
-     * The smallest depth to draw user-interface components at in this group
-     */
-    protected float baseDepth = 0.0f;
-    /**
      * The typeface to draw text on this group's user-interface components
      */
     protected String typefaceFilePath = null;
@@ -99,15 +95,6 @@ public class UIGroup implements UIListener {
     }
 
     /**
-     * Get the smallest depth which this group's user-interface components are drawn at
-     * @return This group's base depth
-     */
-    @Override
-    public float getBaseDepth() {
-        return baseDepth;
-    }
-
-    /**
      * Get the typeface text is drawn in on this group's user-interface components
      * @return This group's typeface
      */
@@ -157,19 +144,17 @@ public class UIGroup implements UIListener {
      * Initialize this user-interface group's memory
      * @param parent The parent user-interface listener for this group
      * @param groupID The ID for this group
-     * @param baseDepth The smallest depth to draw user-interface components in this group at
      * @param typefaceFilePath The typeface to draw text in on this group's user-interface components
      * @param textPadding The padding to place around text drawn on this group's user-interface components
      * @param textSize The size to draw text at on this group's user-interface components in percent of the original
      *                 typeface's size on the framework's default window size
      * @return Whether all parameters were valid and this group was initialized successfully
      */
-    public boolean initialize(UIListener parent, int groupID, float baseDepth, String typefaceFilePath,
+    public boolean initialize(UIListener parent, int groupID, String typefaceFilePath,
                               float textPadding, float textSize) {
         if (!setParent(parent)) {
             return false;
         }
-        setBaseDepth(baseDepth);
         if (!setTypefaceFilePath(typefaceFilePath)) {
             return false;
         }
@@ -248,7 +233,6 @@ public class UIGroup implements UIListener {
             }
         }
         components.clear();
-        baseDepth = 0.0f;
         typefaceFilePath = null;
         textSize = 0.0f;
         textPadding = 0.0f;
@@ -363,19 +347,6 @@ public class UIGroup implements UIListener {
         component.setParent(null);
         components.remove(component);
         return true;
-    }
-
-    /**
-     * Set the lowest depth to draw this group's user-interface components at
-     * @param baseDepth The new base depth for this group
-     */
-    public void setBaseDepth(float baseDepth) {
-        for (UIComponent component : components) {
-            if (component != null) {
-                component.setBaseDepth(baseDepth);
-            }
-        }
-        this.baseDepth = baseDepth;
     }
 
     /**

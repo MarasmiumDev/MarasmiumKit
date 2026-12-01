@@ -147,9 +147,6 @@ public class GraphicsManager implements GLEventListener {
         }
         gl3.glEnable(GL3.GL_BLEND);
         gl3.glBlendFunc(GL3.GL_SRC_ALPHA, GL3.GL_ONE_MINUS_SRC_ALPHA);
-        gl3.glEnable(GL3.GL_DEPTH_TEST);
-        gl3.glDepthFunc(GL3.GL_LEQUAL);
-        gl3.glDepthMask(false);
         gl3.glEnable(GL3.GL_CULL_FACE);
         gl3.glCullFace(GL3.GL_BACK);
         gl3.glFrontFace(GL3.GL_CCW);
@@ -283,8 +280,6 @@ public class GraphicsManager implements GLEventListener {
                     clearColour.getAlpha());
             gl3.glClear(GL3.GL_COLOR_BUFFER_BIT | GL3.GL_DEPTH_BUFFER_BIT);
             gl3.glBindVertexArray(VAOIDs[0]);
-            float minimumDepth = 0.0f;
-            float maximumDepth = 0.0f;
             for (HashMap.Entry<Camera, ArrayList<Sprite>> spriteGroup : spriteGroups.entrySet()) {
                 ArrayList<Sprite> sprites;
                 try {
@@ -292,15 +287,7 @@ public class GraphicsManager implements GLEventListener {
                 } catch (IllegalStateException _) {
                     return;
                 }
-                for (Sprite sprite : sprites) {
-                    if (sprite == null) {
-                        continue;
-                    }
-                    minimumDepth = Math.min(minimumDepth, sprite.getDepth());
-                    maximumDepth = Math.max(maximumDepth, sprite.getDepth());
-                }
             }
-            float depthRange = maximumDepth - minimumDepth;
             for (HashMap.Entry<Camera, ArrayList<Sprite>> spriteGroup : spriteGroups.entrySet()) {
                 int spriteCount = 0;
                 int textureID = 0;
@@ -326,8 +313,6 @@ public class GraphicsManager implements GLEventListener {
                     if (spriteCorners == null) {
                         continue;
                     }
-                    float spriteDepth = -(depthRange == 0.0f ? sprite.getDepth()
-                            : ((2.0f * ((sprite.getDepth() - minimumDepth) / depthRange)) - 1.0f));
                     Animation animation = App.Assets.getAnimation(sprite.getAnimationFilePath());
                     if (animation == null) {
                         continue;
@@ -375,13 +360,13 @@ public class GraphicsManager implements GLEventListener {
                         textureTopLeft = copy.clone();
                     }
                     float[] sVertices = {
-                            spriteCorners[0].getX(), spriteCorners[0].getY(), spriteDepth,
+                            spriteCorners[0].getX(), spriteCorners[0].getY(), 0.0f,
                             textureBottomLeft.getX(), textureBottomLeft.getY(),
-                            spriteCorners[1].getX(), spriteCorners[1].getY(), spriteDepth,
+                            spriteCorners[1].getX(), spriteCorners[1].getY(), 0.0f,
                             textureBottomRight.getX(), textureBottomRight.getY(),
-                            spriteCorners[3].getX(), spriteCorners[3].getY(), spriteDepth,
+                            spriteCorners[3].getX(), spriteCorners[3].getY(), 0.0f,
                             textureTopRight.getX(), textureTopRight.getY(),
-                            spriteCorners[2].getX(), spriteCorners[2].getY(), spriteDepth,
+                            spriteCorners[2].getX(), spriteCorners[2].getY(), 0.0f,
                             textureTopLeft.getX(), textureTopLeft.getY(),
                     };
                     FloatBuffer newVertices = Buffers.newDirectFloatBuffer(vertices.capacity() + sVertices.length);
@@ -539,7 +524,7 @@ public class GraphicsManager implements GLEventListener {
         }
         Box windowBox = new Box();
         if (!windowBox.initialize(camera.getPosition().subtract(windowDimensions.scalarDivide(camera.getScale())
-                        .scalarMultiply(0.5f)), 0.0f, windowDimensions.scalarDivide(camera.getScale()), Angle.Zero())) {
+                        .scalarMultiply(0.5f)), windowDimensions.scalarDivide(camera.getScale()), Angle.Zero())) {
             return false;
         }
         if (!sprite.intersectsWith(windowBox)) {
@@ -621,7 +606,6 @@ public class GraphicsManager implements GLEventListener {
             sprites[i].setVelocity(Vector.Zero());
             sprites[i].setAngle(Angle.Zero());
             sprites[i].setRotation(Angle.Zero());
-            sprites[i].setDepth(depth);
             sprites[i].setDimensions(animation.getFrameDimensions().scalarMultiply(size));
             sprites[i].setGrowth(Vector.Zero());
             sprites[i].setAnimationFilePath(typeface.getAnimationFilePath());
@@ -660,7 +644,7 @@ public class GraphicsManager implements GLEventListener {
         ArrayList<Sprite> spritesList = new ArrayList<>();
         for (int i = 0; i < text.length(); i++) {
             Box spriteBox = new Box();
-            if (!spriteBox.initialize(sprites[i].getPosition(), 0.0f, glyphs[i].getDimensions().scalarMultiply(size),
+            if (!spriteBox.initialize(sprites[i].getPosition(), glyphs[i].getDimensions().scalarMultiply(size),
                     Angle.Zero())) {
                 return false;
             }
