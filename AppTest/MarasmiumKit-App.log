@@ -1,113 +1,93 @@
-2026.12.10@23:49:05.387: [Logging System] [Information] Initialized logging system
-2026.12.10@23:49:05.387: [MarasmiumKit App] [Information] Initialized logging system
-2026.12.10@23:49:05.389: [User-Input Management System] [Information] Initialized keyboard user-input management system
-2026.12.10@23:49:05.389: [User-Input Management System] [Information] Initialized mouse user-input management system
-2026.12.10@23:49:05.389: [User-Input Management System] [Information] Initialized user-input management system
-2026.12.10@23:49:05.389: [MarasmiumKit App] [Information] Initialized user-input management system
-2026.12.10@23:49:06.315: [Windowing System] [Information] Generated new window frame
-2026.12.10@23:49:06.316: [Windowing System] [Information] Set window title "MarasmiumKit App"
-2026.12.10@23:49:06.320: [Windowing System] [Information] Set window dimensions vector(0.0, 0.0)
-2026.12.10@23:49:06.321: [Windowing System] [Information] Set fullscreen monitor index monitor(index 0, "Display 1", dimensions vector(1920.0, 1243.0), position vector(0.0, 0.0))
-2026.12.10@23:49:06.322: [Windowing System] [Information] Set window dimensions vector(1280.0, 720.0)
-2026.12.10@23:49:06.322: [Windowing System] [Information] Set mouse cursor visible
-2026.12.10@23:49:06.323: [Windowing System] [Information] Initialized windowing system
-2026.12.10@23:49:06.323: [MarasmiumKit App] [Information] Initialized windowing system
-2026.12.10@23:49:06.323: [Network Client] [Information] Set maximum messages to process per update -1
-2026.12.10@23:49:06.323: [Network Client] [Information] Initialized network client
-2026.12.10@23:49:06.323: [MarasmiumKit App] [Information] Initialized network client
-2026.12.10@23:49:06.327: [Audio System] [Information] Setting audio output speaker speaker(4, "Port MacBook Air Speakers")
-2026.12.10@23:49:06.328: [Audio System] [Warning] Speaker not available for audio output, setting default
-2026.12.10@23:49:06.329: [Audio System] [Information] Set default sound effect volume 100%
-2026.12.10@23:49:06.329: [Audio System] [Information] Initialized sound effects audio subsystem
-2026.12.10@23:49:06.329: [Audio System] [Information] Set music volume 100%
-2026.12.10@23:49:06.329: [Audio System] [Information] Initialized music audio subsystem
-2026.12.10@23:49:06.329: [Audio System] [Information] Initialize audio system
-2026.12.10@23:49:06.329: [Graphics System] [Information] Target FPS set to 60 -> FPMS=0.06, MSPF=16
-2026.12.10@23:49:06.329: [Graphics System] [Information] Maximum UPF set to 8
-2026.12.10@23:49:06.329: [Graphics System] [Information] Set clear colour to colour(0, 0, 0, 255)
-2026.12.10@23:49:06.330: [Graphics System] [Information] Initialized graphics system
-2026.12.10@23:49:06.330: [MarasmiumKit App] [Information] Initialized graphics system
-2026.12.10@23:49:06.330: [MarasmiumKit App] [Information] Scene 0 not added
-2026.12.10@23:49:06.330: [MarasmiumKit App] [Information] Adding scene 0
-2026.12.10@23:49:06.330: [MarasmiumKit App] [Information] Scene 0 requires initialization
-2026.12.10@23:49:06.330: [Asset Management System] [Information] Adding animation at "assets/animations/ui/button/button_unselected.animation"
-2026.12.10@23:49:06.330: [MarasmiumKit App] [Information] Entering new scene 1
-2026.12.10@23:49:06.332: [Asset Management System] [Information] Adding audio track at "Assets/Audio/Music.audio"
-2026.12.10@23:49:06.332: [Audio System] [Information] Loaded music track: audio(24000Hz, 2BPS, 1 channels, 1310166B, 27.295124s)
-2026.12.10@23:49:06.340: [Audio System] [Information] Set music volume 100%
-2026.12.10@23:49:06.340: [Audio System] [Information] Playing music track "Assets/Audio/Music.audio"
-2026.12.10@23:49:06.341: [User-Input Management System] [Information] Adding user-input listener
-2026.12.10@23:49:06.341: [Network Client] [Information] Adding network listener
-2026.12.10@23:49:06.341: [MarasmiumKit App] [Information] Set initial scene
-2026.12.10@23:49:06.341: [MarasmiumKit App] [Information] Initialized MarasmiumKit application framework
-2026.12.10@23:49:06.341: [MarasmiumKit App] [Information] Starting main application loop
-2026.12.10@23:49:06.346: [Asset Management System] [Information] Adding typeface at "assets/typefaces/silkscreen.typeface"
-2026.12.10@23:49:06.365: [Graphics System] [Information] Initializing OpenGL parameters
-2026.12.10@23:49:06.366: [Graphics System] [Information] OpenGL version "4.1 Metal - 91.7"
-2026.12.10@23:49:06.369: [Graphics System] [Information] Compiled vertex shader 4
-2026.12.10@23:49:06.369: [Graphics System] [Information] Compiled fragment shader 5
-2026.12.10@23:49:06.370: [Graphics System] [Information] Generated shader program 6
-2026.12.10@23:49:06.372: [Graphics System] [Information] Generated VAO 2, VBO 1, and IBO 2
-2026.12.10@23:49:06.373: [Graphics System] [Information] Resized OpenGL viewport 1280x720
-2026.12.10@23:49:06.385: [Graphics System] [Information] Generated texture ID 3 for animation animation(0FPS, 95 frames arranged vector(95.0, 1.0), vector(100.0, 140.0)pixels, 5320000B, texture ID 0)
-2026.12.10@23:49:06.389: [Graphics System] [Information] Resizing OpenGL vertex buffer to 64B
-2026.12.10@23:49:06.390: [Graphics System] [Information] Resizing OpenGL index buffer to 24B
-2026.12.10@23:49:06.394: [Graphics System] [Information] Generated texture ID 4 for animation animation(12FPS, 2 frames arranged vector(2.0, 1.0), vector(1.0, 1.0)pixels, 8B, texture ID 0)
-2026.12.10@23:49:06.405: [Graphics System] [Information] Resized OpenGL viewport 1280x720
-2026.12.10@23:49:06.410: [Asset Management System] [Information] Adding animation at "assets/animations/spark.animation"
-2026.12.10@23:49:06.413: [Graphics System] [Information] Generated texture ID 6 for animation animation(2FPS, 8 frames arranged vector(8.0, 1.0), vector(16.0, 16.0)pixels, 8192B, texture ID 0)
-2026.12.10@23:49:08.028: [Asset Management System] [Information] Adding animation at "assets/animations/ui/button/button_selected.animation"
-2026.12.10@23:49:08.028: [Graphics System] [Information] Generated texture ID 7 for animation animation(12FPS, 2 frames arranged vector(2.0, 1.0), vector(1.0, 1.0)pixels, 8B, texture ID 0)
-2026.12.10@23:49:09.271: [Asset Management System] [Information] Adding animation at "assets/animations/ui/button/button_pressed.animation"
-2026.12.10@23:49:09.271: [Graphics System] [Information] Generated texture ID 9 for animation animation(0FPS, 1 frames arranged vector(1.0, 1.0), vector(100.0, 30.0)pixels, 12000B, texture ID 0)
-2026.12.10@23:49:09.354: [Asset Management System] [Information] Adding audio track at "assets/audio/click.audio"
-2026.12.10@23:49:09.357: [MarasmiumKit App] [Information] Leaving current scene 1
-2026.12.10@23:49:09.357: [User-Input Management System] [Information] Removing user-input listener
-2026.12.10@23:49:09.357: [Network Client] [Information] Removing network listener
-2026.12.10@23:49:09.357: [MarasmiumKit App] [Information] Scene 0 not added
-2026.12.10@23:49:09.357: [MarasmiumKit App] [Information] Adding scene 0
-2026.12.10@23:49:09.357: [MarasmiumKit App] [Information] Scene 0 requires initialization
-2026.12.10@23:49:09.357: [Asset Management System] [Information] Adding animation at "assets/animations/ui/text_box/text_box_unselected.animation"
-2026.12.10@23:49:09.357: [MarasmiumKit App] [Information] Entering new scene 2
-2026.12.10@23:49:09.357: [User-Input Management System] [Information] Adding user-input listener
-2026.12.10@23:49:09.358: [Network Client] [Information] Adding network listener
-2026.12.10@23:49:09.363: [Asset Management System] [Information] Adding typeface at "Assets/Typefaces/Silkscreen.typeface"
-2026.12.10@23:49:09.380: [Graphics System] [Information] Generated texture ID 11 for animation animation(12FPS, 2 frames arranged vector(2.0, 1.0), vector(1.0, 1.0)pixels, 8B, texture ID 0)
-2026.12.10@23:49:09.394: [Graphics System] [Information] Generated texture ID 12 for animation animation(0FPS, 95 frames arranged vector(95.0, 1.0), vector(100.0, 140.0)pixels, 5320000B, texture ID 0)
-2026.12.10@23:49:09.397: [Asset Management System] [Information] Adding animation at "assets/animations/ui/text_box/text_box_cursor.animation"
-2026.12.10@23:49:10.765: [MarasmiumKit App] [Information] Leaving current scene 2
-2026.12.10@23:49:10.765: [User-Input Management System] [Information] Removing user-input listener
-2026.12.10@23:49:10.765: [Network Client] [Information] Removing network listener
-2026.12.10@23:49:10.765: [MarasmiumKit App] [Information] Entering new scene 1
-2026.12.10@23:49:10.765: [User-Input Management System] [Information] Adding user-input listener
-2026.12.10@23:49:10.765: [Network Client] [Information] Adding network listener
-2026.12.10@23:49:32.326: [MarasmiumKit App] [Information] Finished main application loop
-2026.12.10@23:49:32.326: [MarasmiumKit App] [Information] Destroying MarasmiumKit application framework
-2026.12.10@23:49:32.326: [MarasmiumKit App] [Information] Freeing all scenes
-2026.12.10@23:49:32.326: [MarasmiumKit App] [Information] Destroying graphics system
-2026.12.10@23:49:32.326: [Graphics System] [Information] Destroying graphics system
-2026.12.10@23:49:32.326: [MarasmiumKit App] [Information] Destroying audio system
-2026.12.10@23:49:32.326: [Audio System] [Information] Destroying audio system
-2026.12.10@23:49:32.326: [Audio System] [Information] Destroying sound effects audio subsystem
-2026.12.10@23:49:32.327: [Audio System] [Information] Stopping all sound effects
-2026.12.10@23:49:32.358: [Audio System] [Information] Destroying music audio subsystem
-2026.12.10@23:49:32.358: [Audio System] [Information] Stopping music track "Assets/Audio/Music.audio"
-2026.12.10@23:49:32.388: [MarasmiumKit App] [Information] Destroying network client
-2026.12.10@23:49:32.388: [Network Client] [Information] Destroying network client
-2026.12.10@23:49:32.388: [Network Client] [Information] Destroyed network client
-2026.12.10@23:49:32.388: [MarasmiumKit App] [Information] Destroying windowing system
-2026.12.10@23:49:32.389: [Windowing System] [Information] Destroying windowing system
-2026.12.10@23:49:32.391: [Graphics System] [Information] Disposed of 7 OpenGL texture IDs
-2026.12.10@23:49:32.396: [Graphics System] [Information] Disposed of OpenGL utilities
-2026.12.10@23:49:32.407: [MarasmiumKit App] [Information] Destroying user-input management system
-2026.12.10@23:49:32.407: [User-Input Management System] [Information] Destroying user-input management system
-2026.12.10@23:49:32.407: [User-Input Management System] [Information] Destroying mouse user-input management system
-2026.12.10@23:49:32.407: [User-Input Management System] [Information] Destroying keyboard user-input management system
-2026.12.10@23:49:32.407: [MarasmiumKit App] [Information] Destroying asset management system
-2026.12.10@23:49:32.407: [Asset Management System] [Information] Destroying asset management system
-2026.12.10@23:49:32.407: [Asset Management System] [Information] Freeing 2 audio tracks
-2026.12.10@23:49:32.407: [Asset Management System] [Information] Freeing 8 animations
-2026.12.10@23:49:32.407: [Asset Management System] [Information] Freeing 2 typefaces
-2026.12.10@23:49:32.407: [Asset Management System] [Information] Freeing 1 configurations
-2026.12.10@23:49:32.407: [MarasmiumKit App] [Information] Destroying logging system
-2026.12.10@23:49:32.408: [Logging System] [Information] Destroying logging system
+2026.12.10@23:59:37.334: [Logging System] [Information] Initialized logging system
+2026.12.10@23:59:37.334: [MarasmiumKit App] [Information] Initialized logging system
+2026.12.10@23:59:37.336: [User-Input Management System] [Information] Initialized keyboard user-input management system
+2026.12.10@23:59:37.337: [User-Input Management System] [Information] Initialized mouse user-input management system
+2026.12.10@23:59:37.337: [User-Input Management System] [Information] Initialized user-input management system
+2026.12.10@23:59:37.337: [MarasmiumKit App] [Information] Initialized user-input management system
+2026.12.10@23:59:38.762: [Windowing System] [Information] Generated new window frame
+2026.12.10@23:59:38.763: [Windowing System] [Information] Set window title "MarasmiumKit App"
+2026.12.10@23:59:38.766: [Windowing System] [Information] Set window dimensions vector(0.0, 0.0)
+2026.12.10@23:59:38.766: [Windowing System] [Information] Set fullscreen monitor index monitor(index 0, "Display 1", dimensions vector(1920.0, 1243.0), position vector(0.0, 0.0))
+2026.12.10@23:59:38.767: [Windowing System] [Information] Set window dimensions vector(1280.0, 720.0)
+2026.12.10@23:59:38.767: [Windowing System] [Information] Set mouse cursor visible
+2026.12.10@23:59:38.767: [Windowing System] [Information] Initialized windowing system
+2026.12.10@23:59:38.767: [MarasmiumKit App] [Information] Initialized windowing system
+2026.12.10@23:59:38.767: [Network Client] [Information] Set maximum messages to process per update -1
+2026.12.10@23:59:38.767: [Network Client] [Information] Initialized network client
+2026.12.10@23:59:38.767: [MarasmiumKit App] [Information] Initialized network client
+2026.12.10@23:59:38.772: [Audio System] [Information] Setting audio output speaker speaker(4, "Port MacBook Air Speakers")
+2026.12.10@23:59:38.773: [Audio System] [Warning] Speaker not available for audio output, setting default
+2026.12.10@23:59:38.774: [Audio System] [Information] Set default sound effect volume 100%
+2026.12.10@23:59:38.774: [Audio System] [Information] Initialized sound effects audio subsystem
+2026.12.10@23:59:38.774: [Audio System] [Information] Set music volume 100%
+2026.12.10@23:59:38.774: [Audio System] [Information] Initialized music audio subsystem
+2026.12.10@23:59:38.774: [Audio System] [Information] Initialize audio system
+2026.12.10@23:59:38.774: [Graphics System] [Information] Target FPS set to 60 -> FPMS=0.06, MSPF=16
+2026.12.10@23:59:38.774: [Graphics System] [Information] Maximum UPF set to 8
+2026.12.10@23:59:38.774: [Graphics System] [Information] Set clear colour to colour(0, 0, 0, 255)
+2026.12.10@23:59:38.775: [Graphics System] [Information] Initialized graphics system
+2026.12.10@23:59:38.775: [MarasmiumKit App] [Information] Initialized graphics system
+2026.12.10@23:59:38.775: [MarasmiumKit App] [Information] Scene 0 not added
+2026.12.10@23:59:38.775: [MarasmiumKit App] [Information] Adding scene 0
+2026.12.10@23:59:38.775: [MarasmiumKit App] [Information] Scene 0 requires initialization
+2026.12.10@23:59:38.776: [Asset Management System] [Information] Adding animation at "assets/animations/ui/button/button_unselected.animation"
+2026.12.10@23:59:38.776: [MarasmiumKit App] [Information] Entering new scene 1
+2026.12.10@23:59:38.779: [Asset Management System] [Information] Adding audio track at "Assets/Audio/Music.audio"
+2026.12.10@23:59:38.779: [Audio System] [Information] Loaded music track: audio(24000Hz, 2BPS, 1 channels, 1310166B, 27.295124s)
+2026.12.10@23:59:38.789: [Audio System] [Information] Set music volume 100%
+2026.12.10@23:59:38.789: [Audio System] [Information] Playing music track "Assets/Audio/Music.audio"
+2026.12.10@23:59:38.789: [User-Input Management System] [Information] Adding user-input listener
+2026.12.10@23:59:38.789: [Network Client] [Information] Adding network listener
+2026.12.10@23:59:38.789: [MarasmiumKit App] [Information] Set initial scene
+2026.12.10@23:59:38.789: [MarasmiumKit App] [Information] Initialized MarasmiumKit application framework
+2026.12.10@23:59:38.789: [MarasmiumKit App] [Information] Starting main application loop
+2026.12.10@23:59:38.797: [Asset Management System] [Information] Adding typeface at "assets/typefaces/silkscreen.typeface"
+2026.12.10@23:59:38.807: [Graphics System] [Information] Initializing OpenGL parameters
+2026.12.10@23:59:38.808: [Graphics System] [Information] OpenGL version "4.1 Metal - 91.7"
+2026.12.10@23:59:38.812: [Graphics System] [Information] Compiled vertex shader 4
+2026.12.10@23:59:38.812: [Graphics System] [Information] Compiled fragment shader 5
+2026.12.10@23:59:38.813: [Graphics System] [Information] Generated shader program 6
+2026.12.10@23:59:38.815: [Graphics System] [Information] Generated VAO 2, VBO 1, and IBO 2
+2026.12.10@23:59:38.817: [Graphics System] [Information] Resized OpenGL viewport 1280x720
+2026.12.10@23:59:38.828: [Graphics System] [Information] Generated texture ID 3 for animation animation(0FPS, 95 frames arranged vector(95.0, 1.0), vector(100.0, 140.0)pixels, 5320000B, texture ID 0)
+2026.12.10@23:59:38.832: [Graphics System] [Information] Resizing OpenGL vertex buffer to 64B
+2026.12.10@23:59:38.833: [Graphics System] [Information] Resizing OpenGL index buffer to 24B
+2026.12.10@23:59:38.838: [Graphics System] [Information] Generated texture ID 4 for animation animation(12FPS, 2 frames arranged vector(2.0, 1.0), vector(1.0, 1.0)pixels, 8B, texture ID 0)
+2026.12.10@23:59:38.846: [Graphics System] [Information] Resized OpenGL viewport 1280x720
+2026.12.10@23:59:38.851: [Asset Management System] [Information] Adding animation at "assets/animations/spark.animation"
+2026.12.10@23:59:38.854: [Graphics System] [Information] Generated texture ID 6 for animation animation(2FPS, 8 frames arranged vector(8.0, 1.0), vector(16.0, 16.0)pixels, 8192B, texture ID 0)
+2026.12.10@23:59:39.562: [Asset Management System] [Information] Adding animation at "assets/animations/ui/button/button_selected.animation"
+2026.12.10@23:59:39.562: [Graphics System] [Information] Generated texture ID 8 for animation animation(12FPS, 2 frames arranged vector(2.0, 1.0), vector(1.0, 1.0)pixels, 8B, texture ID 0)
+2026.12.10@23:59:40.048: [Asset Management System] [Information] Adding animation at "assets/animations/ui/button/button_pressed.animation"
+2026.12.10@23:59:40.048: [Graphics System] [Information] Generated texture ID 9 for animation animation(0FPS, 1 frames arranged vector(1.0, 1.0), vector(100.0, 30.0)pixels, 12000B, texture ID 0)
+2026.12.10@23:59:40.139: [Asset Management System] [Information] Adding audio track at "assets/audio/click.audio"
+2026.12.10@23:59:40.142: [MarasmiumKit App] [Information] Finished main application loop
+2026.12.10@23:59:40.142: [MarasmiumKit App] [Information] Destroying MarasmiumKit application framework
+2026.12.10@23:59:40.142: [MarasmiumKit App] [Information] Freeing all scenes
+2026.12.10@23:59:40.142: [MarasmiumKit App] [Information] Destroying graphics system
+2026.12.10@23:59:40.142: [Graphics System] [Information] Destroying graphics system
+2026.12.10@23:59:40.142: [MarasmiumKit App] [Information] Destroying audio system
+2026.12.10@23:59:40.142: [Audio System] [Information] Destroying audio system
+2026.12.10@23:59:40.142: [Audio System] [Information] Destroying sound effects audio subsystem
+2026.12.10@23:59:40.142: [Audio System] [Information] Stopping all sound effects
+2026.12.10@23:59:40.175: [Audio System] [Information] Destroying music audio subsystem
+2026.12.10@23:59:40.175: [Audio System] [Information] Stopping music track "Assets/Audio/Music.audio"
+2026.12.10@23:59:40.206: [MarasmiumKit App] [Information] Destroying network client
+2026.12.10@23:59:40.206: [Network Client] [Information] Destroying network client
+2026.12.10@23:59:40.206: [Network Client] [Information] Destroyed network client
+2026.12.10@23:59:40.206: [MarasmiumKit App] [Information] Destroying windowing system
+2026.12.10@23:59:40.206: [Windowing System] [Information] Destroying windowing system
+2026.12.10@23:59:40.208: [Graphics System] [Information] Disposed of 5 OpenGL texture IDs
+2026.12.10@23:59:40.212: [Graphics System] [Information] Disposed of OpenGL utilities
+2026.12.10@23:59:40.222: [MarasmiumKit App] [Information] Destroying user-input management system
+2026.12.10@23:59:40.222: [User-Input Management System] [Information] Destroying user-input management system
+2026.12.10@23:59:40.222: [User-Input Management System] [Information] Destroying mouse user-input management system
+2026.12.10@23:59:40.222: [User-Input Management System] [Information] Destroying keyboard user-input management system
+2026.12.10@23:59:40.222: [MarasmiumKit App] [Information] Destroying asset management system
+2026.12.10@23:59:40.222: [Asset Management System] [Information] Destroying asset management system
+2026.12.10@23:59:40.222: [Asset Management System] [Information] Freeing 2 audio tracks
+2026.12.10@23:59:40.222: [Asset Management System] [Information] Freeing 5 animations
+2026.12.10@23:59:40.222: [Asset Management System] [Information] Freeing 1 typefaces
+2026.12.10@23:59:40.222: [Asset Management System] [Information] Freeing 1 configurations
+2026.12.10@23:59:40.222: [MarasmiumKit App] [Information] Destroying logging system
+2026.12.10@23:59:40.222: [Logging System] [Information] Destroying logging system
