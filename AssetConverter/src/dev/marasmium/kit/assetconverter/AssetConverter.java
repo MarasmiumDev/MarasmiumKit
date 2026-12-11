@@ -271,6 +271,44 @@ public class AssetConverter {
             System.out.println("Failed to parse new target FPS");
             return false;
         }
+        System.out.print("Output frame width: ");
+        String frameWidthStr;
+        try {
+            frameWidthStr = commandLine.nextLine();
+        } catch (NoSuchElementException | IllegalStateException _) {
+            System.out.println("No user input available");
+            return false;
+        }
+        int frameWidth;
+        try {
+            frameWidth = Integer.parseInt(frameWidthStr);
+        } catch (NumberFormatException _) {
+            System.out.println("Failed to parse new frame width");
+            return false;
+        }
+        if (frameWidth <= 0) {
+            System.out.println("Invalid output frame width");
+            return false;
+        }
+        System.out.print("Output frame height: ");
+        String frameHeightStr;
+        try {
+            frameHeightStr = commandLine.nextLine();
+        } catch (NoSuchElementException | IllegalStateException _) {
+            System.out.println("No user input available");
+            return false;
+        }
+        int frameHeight;
+        try {
+            frameHeight = Integer.parseInt(frameHeightStr);
+        } catch (NumberFormatException _) {
+            System.out.println("Failed to parse new frame height");
+            return false;
+        }
+        if (frameHeight <= 0) {
+            System.out.println("Invalid output frame height");
+            return false;
+        }
         System.out.print("Output sheet width: ");
         String sheetWidthStr;
         try {
@@ -284,6 +322,10 @@ public class AssetConverter {
             sheetWidth = Integer.parseInt(sheetWidthStr);
         } catch (NumberFormatException _) {
             System.out.println("Failed to parse new sheet width");
+            return false;
+        }
+        if (sheetWidth <= 0) {
+            System.out.println("Invalid output sheet width");
             return false;
         }
         System.out.print("Output sheet height: ");
@@ -301,6 +343,10 @@ public class AssetConverter {
             System.out.println("Failed to parse new sheet height");
             return false;
         }
+        if (sheetHeight <= 0) {
+            System.out.println("Invalid output sheet height");
+            return false;
+        }
         System.out.print("Output frame count: ");
         String frameCountStr;
         try {
@@ -316,8 +362,8 @@ public class AssetConverter {
             System.out.println("Failed to parse new frame count");
             return false;
         }
-        int imageWidth = inputImage.getWidth();
-        int imageHeight = inputImage.getHeight();
+        int imageWidth = sheetWidth * frameWidth;
+        int imageHeight = sheetHeight * frameHeight;
         BufferedImage convertedImage = new BufferedImage(imageWidth, imageHeight, BufferedImage.TYPE_INT_ARGB);
         Graphics2D g = convertedImage.createGraphics();
         g.drawImage(inputImage, 0, 0, imageWidth, imageHeight, null);
