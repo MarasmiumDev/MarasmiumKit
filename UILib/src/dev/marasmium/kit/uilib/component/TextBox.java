@@ -249,8 +249,7 @@ public class TextBox extends Label {
         if (parent != null) {
             App.Graphics.submit(parent.getCamera(), sprite);
             App.Graphics.submit(parent.getCamera(), text, parent.getTypefaceFilePath(), sprite, parent.getTextPadding(),
-                    parent.getBaseDepth() + 0.1f, parent.getTextSize(), Vector.Cartesian(textX, 0.0f), null,
-                    verticalCursorAlignment);
+                    parent.getTextSize(), Vector.Cartesian(textX, 0.0f), null, verticalCursorAlignment);
             if (selected && sprite.contains(cursor)) {
                 App.Graphics.submit(parent.getCamera(), cursor);
             }

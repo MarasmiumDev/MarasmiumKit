@@ -36,6 +36,13 @@ import java.util.concurrent.locks.ReentrantLock;
  */
 public class GraphicsManager implements GLEventListener {
 
+    private class SpriteGroup {
+
+        public float[] cameraMatrix = null;
+        public final ArrayList<Sprite> sprites = new ArrayList<>();
+
+    }
+
     /**
      * The number of vertices of a sprite to be rendered by the graphics system
      */
@@ -43,7 +50,7 @@ public class GraphicsManager implements GLEventListener {
     /**
      * The number of floating point values per vertex in a sprite to be rendered by the graphics system
      */
-    private static final int FloatsPerVertex = 5;
+    private static final int FloatsPerVertex = 4;
     /**
      * The number of indices of sprite vertex data to process when rendering sprites
      */
@@ -55,7 +62,7 @@ public class GraphicsManager implements GLEventListener {
     /**
      * The vertex data offset for texture positioning information
      */
-    private static final int TexturePositionOffset = 3;
+    private static final int TexturePositionOffset = 2;
 
     /**
      * The target (fractional) number of graphics frames to process per millisecond
@@ -80,7 +87,7 @@ public class GraphicsManager implements GLEventListener {
     /**
      * The set of sprites to be rendered in the current frame
      */
-    private final HashMap<Camera, ArrayList<Sprite>> spriteGroups = new HashMap<>();
+    private final ArrayList<SpriteGroup> spriteGroups = new ArrayList<>();
     /**
      * Scope lock for thread-safety modifying/reading the set of sprites in the current frame
      */
@@ -280,32 +287,15 @@ public class GraphicsManager implements GLEventListener {
                     clearColour.getAlpha());
             gl3.glClear(GL3.GL_COLOR_BUFFER_BIT | GL3.GL_DEPTH_BUFFER_BIT);
             gl3.glBindVertexArray(VAOIDs[0]);
-            for (HashMap.Entry<Camera, ArrayList<Sprite>> spriteGroup : spriteGroups.entrySet()) {
-                ArrayList<Sprite> sprites;
-                try {
-                    sprites = spriteGroup.getValue();
-                } catch (IllegalStateException _) {
-                    return;
-                }
-            }
-            for (HashMap.Entry<Camera, ArrayList<Sprite>> spriteGroup : spriteGroups.entrySet()) {
+            for (SpriteGroup spriteGroup : spriteGroups) {
                 int spriteCount = 0;
                 int textureID = 0;
                 FloatBuffer vertices = Buffers.newDirectFloatBuffer(0);
                 IntBuffer indices = Buffers.newDirectIntBuffer(0);
-                Camera camera;
-                ArrayList<Sprite> sprites;
-                try {
-                    camera = spriteGroup.getKey();
-                    sprites = spriteGroup.getValue();
-                } catch (IllegalStateException _) {
-                    App.Log.write(LogSource.Graphics, LogLevel.Warning, "Failed to get camera and sprites from group");
+                if (spriteGroup.cameraMatrix == null) {
                     continue;
                 }
-                if (camera == null || sprites == null) {
-                    continue;
-                }
-                for (Sprite sprite : sprites) {
+                for (Sprite sprite : spriteGroup.sprites) {
                     if (sprite == null) {
                         continue;
                     }
@@ -318,7 +308,7 @@ public class GraphicsManager implements GLEventListener {
                         continue;
                     }
                     if (animation.getTextureID() != textureID && spriteCount > 0) {
-                        draw(gl3, spriteCount, textureID, camera.getProjectionMatrix(), vertices, indices);
+                        draw(gl3, spriteCount, textureID, spriteGroup.cameraMatrix, vertices, indices);
                         spriteCount = 0;
                         vertices = Buffers.newDirectFloatBuffer(0);
                         indices = Buffers.newDirectIntBuffer(0);
@@ -360,13 +350,13 @@ public class GraphicsManager implements GLEventListener {
                         textureTopLeft = copy.clone();
                     }
                     float[] sVertices = {
-                            spriteCorners[0].getX(), spriteCorners[0].getY(), 0.0f,
+                            spriteCorners[0].getX(), spriteCorners[0].getY(),
                             textureBottomLeft.getX(), textureBottomLeft.getY(),
-                            spriteCorners[1].getX(), spriteCorners[1].getY(), 0.0f,
+                            spriteCorners[1].getX(), spriteCorners[1].getY(),
                             textureBottomRight.getX(), textureBottomRight.getY(),
-                            spriteCorners[3].getX(), spriteCorners[3].getY(), 0.0f,
+                            spriteCorners[3].getX(), spriteCorners[3].getY(),
                             textureTopRight.getX(), textureTopRight.getY(),
-                            spriteCorners[2].getX(), spriteCorners[2].getY(), 0.0f,
+                            spriteCorners[2].getX(), spriteCorners[2].getY(),
                             textureTopLeft.getX(), textureTopLeft.getY(),
                     };
                     FloatBuffer newVertices = Buffers.newDirectFloatBuffer(vertices.capacity() + sVertices.length);
@@ -396,7 +386,7 @@ public class GraphicsManager implements GLEventListener {
                     indices.flip();
                     spriteCount++;
                 }
-                draw(gl3, spriteCount, textureID, camera.getProjectionMatrix(), vertices, indices);
+                draw(gl3, spriteCount, textureID, spriteGroup.cameraMatrix, vertices, indices);
             }
             gl3.glBindVertexArray(0);
         } finally {
@@ -530,10 +520,10 @@ public class GraphicsManager implements GLEventListener {
         if (!sprite.intersectsWith(windowBox)) {
             return false;
         }
-        if (!spriteGroups.containsKey(camera)) {
-            spriteGroups.put(camera, new ArrayList<>());
-        }
-        spriteGroups.get(camera).add(sprite);
+        SpriteGroup group = new SpriteGroup();
+        group.cameraMatrix = camera.getProjectionMatrix().clone();
+        group.sprites.add(sprite);
+        spriteGroups.add(group);
         return true;
     }
 
@@ -563,7 +553,6 @@ public class GraphicsManager implements GLEventListener {
      * @param typefaceFilePath The typeface to render the text in
      * @param boundingBox The bounding box for the text to be aligned and contained within
      * @param padding The spacing between the text and the edges of the bounding box
-     * @param depth The depth to render the text characters at in the scene
      * @param size The scale on the default pixel size of the typeface to draw the text at
      * @param position The default position to start drawing text at before alignment within its bounding box
      * @param horizontalAlignment The horizontal alignment of the text within its bounding box
@@ -571,8 +560,7 @@ public class GraphicsManager implements GLEventListener {
      * @return Whether the text was submitted successfully
      */
     public boolean submit(Camera camera, String text, String typefaceFilePath, Box boundingBox, float padding,
-                          float depth, float size, Vector position, Alignment horizontalAlignment,
-                          Alignment verticalAlignment) {
+                          float size, Vector position, Alignment horizontalAlignment,  Alignment verticalAlignment) {
         if (camera == null || text == null || typefaceFilePath == null || boundingBox == null
                 || (position == null && (horizontalAlignment == null || verticalAlignment == null))) {
             return false;

@@ -147,8 +147,8 @@ public class GameScene extends Scene implements UIListener {
      */
     @Override
     public void draw() {
-        App.Graphics.submit(gameCamera, player);
         App.Graphics.submit(gameCamera, new ArrayList<>(partners.values()));
+        App.Graphics.submit(gameCamera, player);
         pauseUI.draw();
     }
 

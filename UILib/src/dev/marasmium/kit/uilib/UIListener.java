@@ -23,14 +23,6 @@ public interface UIListener {
     }
 
     /**
-     * Get the smallest depth this listener's child components are drawn at
-     * @return This listener's base depth
-     */
-    default float getBaseDepth() {
-        return 0.0f;
-    }
-
-    /**
      * Get the typeface used to draw text on this listener's child components
      * @return This listener's typeface
      */

@@ -161,12 +161,12 @@ public class ConnectScene extends Scene implements UIListener, NetListener {
      */
     @Override
     public void draw() {
-        connectUI.draw();
-        controlsUI.draw();
-        connectingUI.draw();
         for (Spark spark : sparks) {
             App.Graphics.submit(sparkCamera, spark);
         }
+        connectUI.draw();
+        controlsUI.draw();
+        connectingUI.draw();
     }
 
     /**

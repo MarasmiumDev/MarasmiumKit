@@ -54,18 +54,6 @@ public abstract class UIComponent extends UIGroup {
     }
 
     /**
-     * Get the lowest depth this component can be drawn at
-     * @return This component's base depth
-     */
-    @Override
-    public float getBaseDepth() {
-        if (parent == null) {
-            return Float.NaN;
-        }
-        return parent.getBaseDepth();
-    }
-
-    /**
      * Get the typeface text is drawn in on this component
      * @return This component's typeface
      */

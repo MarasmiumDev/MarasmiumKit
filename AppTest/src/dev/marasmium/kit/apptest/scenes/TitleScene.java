@@ -122,10 +122,10 @@ public class TitleScene extends Scene implements UIListener {
      */
     @Override
     public void draw() {
-        startUI.draw();
         for (Spark spark : sparks) {
             App.Graphics.submit(sparkCamera, spark);
         }
+        startUI.draw();
     }
 
     /**

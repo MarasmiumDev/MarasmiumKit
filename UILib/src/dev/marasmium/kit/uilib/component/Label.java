@@ -48,8 +48,8 @@ public class Label extends UIComponent {
             }
             if (parent.getTypefaceFilePath() != null) {
                 App.Graphics.submit(parent.getCamera(), text, parent.getTypefaceFilePath(), sprite,
-                        parent.getTextPadding(), parent.getBaseDepth() + 0.1f, parent.getTextSize(), textPosition,
-                        horizontalTextAlignment, verticalTextAlignment);
+                        parent.getTextPadding(), parent.getTextSize(), textPosition, horizontalTextAlignment,
+                        verticalTextAlignment);
             }
         }
     }
