@@ -218,7 +218,7 @@ public class Button extends UIComponent {
         }
         setEnabled(true);
         setVisible(true);
-        if (!sprite.initialize(Vector.Zero(), Vector.Zero(), Angle.Zero(), animationFilePaths[0])) {
+        if (!sprite.initialize(Vector.Zero(), Angle.Zero(), Vector.Zero(), animationFilePaths[0])) {
             return false;
         }
         sprite.setAnimationFrame(sprite.getAnimationFrameCount() - 1);

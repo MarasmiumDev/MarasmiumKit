@@ -2,7 +2,7 @@
  * File:        Box.java
  * Author:      MarasmiumDev (info@marasmium.dev)
  * Created:     2026.09.20
- * Purpose:     Defines an abstract 2D body with depth and dimensions
+ * Purpose:     Defines an abstract 2D body with dimensions
  */
 
 package dev.marasmium.kit.applib.graphics;
@@ -12,7 +12,7 @@ import dev.marasmium.kit.applib.data.Line;
 import dev.marasmium.kit.applib.data.Vector;
 
 /**
- * An abstract 2D body with depth and dimensions
+ * An abstract 2D body with dimensions
  */
 public class Box extends Body {
 
@@ -56,11 +56,11 @@ public class Box extends Body {
     /**
      * Initialize this box with a position, angle, dimensions, and depth
      * @param position The initial position of this box in world coordinates
-     * @param dimensions The initial dimensions of this box in world coordinates
      * @param angle The initial angle of this box
+     * @param dimensions The initial dimensions of this box in world coordinates
      * @return Whether the given parameters were valid
      */
-    public boolean initialize(Vector position, Vector dimensions, Angle angle) {
+    public boolean initialize(Vector position, Angle angle, Vector dimensions) {
         if (!super.initialize(position, angle)) {
             return false;
         }

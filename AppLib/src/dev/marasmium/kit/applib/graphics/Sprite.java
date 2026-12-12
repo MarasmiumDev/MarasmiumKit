@@ -111,13 +111,13 @@ public class Sprite extends Box {
     /**
      * Initialize this sprite with a position, depth, dimensions, angle, and animation file path
      * @param position The initial position of this sprite
-     * @param dimensions The initial dimensions of this sprite
      * @param angle The initial angle of this sprite
+     * @param dimensions The initial dimensions of this sprite
      * @param animationFilePath The initial animation file path for this sprite
      * @return Whether all parameters were valid and this sprite was initialized successfully
      */
-    public boolean initialize(Vector position, Vector dimensions, Angle angle, String animationFilePath) {
-        if (!super.initialize(position, dimensions, angle)) {
+    public boolean initialize(Vector position, Angle angle, Vector dimensions, String animationFilePath) {
+        if (!super.initialize(position, angle, dimensions)) {
             return false;
         }
         if (!setAnimationFilePath(animationFilePath)) {

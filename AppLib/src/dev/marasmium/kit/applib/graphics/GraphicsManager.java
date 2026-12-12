@@ -514,7 +514,7 @@ public class GraphicsManager implements GLEventListener {
         }
         Box windowBox = new Box();
         if (!windowBox.initialize(camera.getPosition().subtract(windowDimensions.scalarDivide(camera.getScale())
-                        .scalarMultiply(0.5f)), windowDimensions.scalarDivide(camera.getScale()), Angle.Zero())) {
+                        .scalarMultiply(0.5f)), Angle.Zero(), windowDimensions.scalarDivide(camera.getScale()))) {
             return false;
         }
         if (!sprite.intersectsWith(windowBox)) {
@@ -632,8 +632,8 @@ public class GraphicsManager implements GLEventListener {
         ArrayList<Sprite> spritesList = new ArrayList<>();
         for (int i = 0; i < text.length(); i++) {
             Box spriteBox = new Box();
-            if (!spriteBox.initialize(sprites[i].getPosition(), glyphs[i].getDimensions().scalarMultiply(size),
-                    Angle.Zero())) {
+            if (!spriteBox.initialize(sprites[i].getPosition(), Angle.Zero(),
+                    glyphs[i].getDimensions().scalarMultiply(size))) {
                 return false;
             }
             if (boundingBox.contains(spriteBox)) {

@@ -81,6 +81,9 @@ public class App {
         if (configurationFilePath == null) {
             return false;
         }
+        if (configurationFilePath.isEmpty()) {
+            return false;
+        }
         if (initialScene == null) {
             return false;
         }

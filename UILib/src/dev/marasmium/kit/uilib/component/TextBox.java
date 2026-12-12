@@ -473,7 +473,7 @@ public class TextBox extends Label {
             return false;
         }
         this.verticalCursorAlignment = verticalCursorAlignment;
-        if (!cursor.initialize(Vector.Zero(), Vector.Zero(), Angle.Zero(), cursorAnimationFilePath)) {
+        if (!cursor.initialize(Vector.Zero(), Angle.Zero(), Vector.Zero(), cursorAnimationFilePath)) {
             return false;
         }
         cursor.playAnimation();

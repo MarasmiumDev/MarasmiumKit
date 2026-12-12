@@ -157,7 +157,7 @@ public class OptionsScene extends Scene implements UIListener {
                 buttonAnimationFilePaths, "DEFAULTS", Alignment.Center);
         saveButton.initialize(Vector.Cartesian(0.70f, 0.05f), Vector.Cartesian(0.25f, 0.10f), buttonAnimationFilePaths,
                 "SAVE", Alignment.Center);
-        sparkCamera.initialize(App.Window.getDimensions().scalarMultiply(0.5f), 1.0f, Angle.Zero());
+        sparkCamera.initialize(App.Window.getDimensions().scalarMultiply(0.5f), Angle.Zero(), 1.0f);
         return true;
     }
 

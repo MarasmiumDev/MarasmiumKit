@@ -32,7 +32,7 @@ public class Spark extends Sprite {
     public void initialize() {
         Vector position = Vector.Cartesian((float)Math.random() * App.Window.getDimensions().getX(), -16.0f);
         Vector dimensions = Vector.Cartesian((float)Math.random() * 23.0f, (float)Math.random() * 24.0f);
-        super.initialize(position, dimensions, Angle.Zero(), "assets/animations/spark.animation");
+        super.initialize(position, Angle.Zero(), dimensions, "assets/animations/spark.animation");
         playAnimation(1);
         velocity = Vector.Cartesian(0.0f, (float)Math.random() * 10.0f);
         rotation = Angle.Radians(((2.0f * (float)Math.random()) - 1.0f) * 0.1f);

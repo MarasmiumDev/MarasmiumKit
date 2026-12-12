@@ -92,7 +92,7 @@ public class Label extends UIComponent {
         }
         setEnabled(true);
         setVisible(true);
-        if (!sprite.initialize(Vector.Zero(), Vector.Zero(), Angle.Zero(), animationFilePath)) {
+        if (!sprite.initialize(Vector.Zero(), Angle.Zero(), Vector.Zero(), animationFilePath)) {
             return false;
         }
         sprite.stopAnimation();

@@ -79,7 +79,7 @@ public class GameScene extends Scene implements UIListener {
      */
     @Override
     protected boolean initialize() {
-        gameCamera.initialize(Vector.Zero(), 1.0f, Angle.Zero());
+        gameCamera.initialize(Vector.Zero(), Angle.Zero(), 1.0f);
         player.initialize();
         player.playAnimation();
         final String[] buttonAnimationFilePaths = new String[] {
@@ -291,8 +291,8 @@ public class GameScene extends Scene implements UIListener {
             return;
         }
         partners.put(partnerID, new Sprite());
-        partners.get(partnerID).initialize(position.clone(), Vector.Cartesian(50.0f, 50.0f),
-                Angle.Zero(), "Assets/Animations/Partner.animation");
+        partners.get(partnerID).initialize(position.clone(), Angle.Zero(), Vector.Cartesian(50.0f, 50.0f),
+                "Assets/Animations/Partner.animation");
         partners.get(partnerID).setVelocity(velocity.clone());
         partners.get(partnerID).playAnimation();
     }

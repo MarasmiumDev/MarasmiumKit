@@ -122,7 +122,7 @@ public class ConnectScene extends Scene implements UIListener, NetListener {
         connectingUI.addComponent(connectingLabel);
         connectingLabel.initialize(Vector.Cartesian(0.25f, 0.5f), Vector.Cartesian(0.5f, 0.1f), "", "CONNECTING...",
                 Vector.Zero(), Alignment.Center, Alignment.Center);
-        sparkCamera.initialize(App.Window.getDimensions().scalarMultiply(0.5f), 1.0f, Angle.Zero());
+        sparkCamera.initialize(App.Window.getDimensions().scalarMultiply(0.5f), Angle.Zero(), 1.0f);
         return true;
     }
 

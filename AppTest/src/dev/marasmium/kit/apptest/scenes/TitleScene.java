@@ -89,7 +89,7 @@ public class TitleScene extends Scene implements UIListener {
                 "OPTIONS", Alignment.Center);
         quitButton.initialize(Vector.Cartesian(0.33f, 0.20f), Vector.Cartesian(0.33f, 0.10f), buttonAnimations,
                 "QUIT", Alignment.Center);
-        sparkCamera.initialize(App.Window.getDimensions().scalarMultiply(0.5f), 1.0f, Angle.Zero());
+        sparkCamera.initialize(App.Window.getDimensions().scalarMultiply(0.5f), Angle.Zero(), 1.0f);
         running = true;
         return true;
     }

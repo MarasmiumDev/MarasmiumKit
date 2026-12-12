@@ -171,7 +171,7 @@ public class UIGroup implements UIListener {
         setEnabled(true);
         setVisible(true);
         setGroupID(groupID);
-        if (!camera.initialize(App.Window.getDimensions().scalarMultiply(0.5f), 1.0f, Angle.Zero())) {
+        if (!camera.initialize(App.Window.getDimensions().scalarMultiply(0.5f), Angle.Zero(), 1.0f)) {
             return false;
         }
         nextComponentID = 1;

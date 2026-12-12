@@ -70,11 +70,11 @@ public class Camera extends Body {
     /**
      * Initialize this camera with a position, scale, and angle
      * @param position The initial position of the centre of this camera's view
-     * @param scale The initial scale of this camera's view
      * @param angle The initial angle of this camera's view
+     * @param scale The initial scale of this camera's view
      * @return Whether the given position, scale, and angle were valid
      */
-    public boolean initialize(Vector position, float scale, Angle angle) {
+    public boolean initialize(Vector position, Angle angle, float scale) {
         if (!super.initialize(position, angle)) {
             return false;
         }
